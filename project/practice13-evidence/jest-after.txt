@@ -1,0 +1,18 @@
+
+> smart-campus-room-checker@1.0.0 test
+> jest --runInBand
+
+PASS tests/App.test.tsx
+PASS tests/review06.test.tsx
+PASS tests/assignment06.test.tsx
+PASS tests/contract.test.ts
+PASS tests/roomFilters.test.ts
+PASS tests/availability.test.ts
+PASS tests/rulesParity.test.ts
+PASS tests/explanation.test.ts
+
+Test Suites: 8 passed, 8 total
+Tests:       82 passed, 82 total
+Snapshots:   0 total
+Time:        7.065 s
+Ran all test suites.

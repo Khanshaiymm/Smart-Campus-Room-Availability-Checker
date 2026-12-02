@@ -1,0 +1,74 @@
+
+=== Smart Campus Availability: T1-T8 execution record ===
+Executed: 2026-12-02T05:48:03.977Z
+Reference time (now): 480 minutes = 08:00
+Fixture: Room 101 - Seminar, bookings [[600, 660]] (10:00-11:00)
+
+T1
+  Description: Valid free interval (11:00-12:00, room open, no conflicts)
+  Input:       11:00-12:00, room open, no conflicts
+  Expected:    Available
+  Observed:    Available
+  Result:      MATCH
+
+T2
+  Description: Overlap with existing booking (10:30-11:30 vs 10:00-11:00)
+  Input:       10:30-11:30 vs 10:00-11:00
+  Expected:    Unavailable (OVERLAP)
+  Observed:    Unavailable (OVERLAP)
+  Result:      MATCH
+
+T3
+  Description: Blocked room (11:00-12:00 on a blocked room)
+  Input:       11:00-12:00 on a blocked room
+  Expected:    Unavailable (ROOM_BLOCKED)
+  Observed:    Unavailable (ROOM_BLOCKED)
+  Result:      MATCH
+
+T4
+  Description: Duration = 0 (10:00-10:00)
+  Input:       10:00-10:00
+  Expected:    Unavailable (INVALID_DURATION)
+  Observed:    Unavailable (INVALID_DURATION)
+  Result:      MATCH
+
+T5
+  Description: Duration = 121 minutes (10:00-12:01)
+  Input:       10:00-12:01
+  Expected:    Unavailable (INVALID_DURATION)
+  Observed:    Unavailable (INVALID_DURATION)
+  Result:      MATCH
+
+T6
+  Description: Past start time (07:30-08:30, reference time 08:00)
+  Input:       07:30-08:30, reference time 08:00
+  Expected:    Unavailable (PAST_START)
+  Observed:    Unavailable (PAST_START)
+  Result:      MATCH
+
+T7
+  Description: Adjacent non-overlapping interval (09:00-10:00 next to 10:00-11:00)
+  Input:       09:00-10:00 next to 10:00-11:00
+  Expected:    Available
+  Observed:    Available
+  Result:      MATCH
+
+T8
+  Description: Booking data unchanged after checks (deep snapshot before/after)
+  Input:       All T1-T7 inputs, in order
+  Expected:    Unchanged
+  Observed:    Unchanged
+  Result:      MATCH
+
+=== Fill-in table (Expected vs Observed) ===
+
+| Case | Scenario | Expected | Observed | Pass? |
+|------|----------|----------|----------|-------|
+| T1 | Valid free interval (11:00-12:00, room open, no conflicts) | Available | Available | yes |
+| T2 | Overlap with existing booking (10:30-11:30 vs 10:00-11:00) | Unavailable (OVERLAP) | Unavailable (OVERLAP) | yes |
+| T3 | Blocked room (11:00-12:00 on a blocked room) | Unavailable (ROOM_BLOCKED) | Unavailable (ROOM_BLOCKED) | yes |
+| T4 | Duration = 0 (10:00-10:00) | Unavailable (INVALID_DURATION) | Unavailable (INVALID_DURATION) | yes |
+| T5 | Duration = 121 minutes (10:00-12:01) | Unavailable (INVALID_DURATION) | Unavailable (INVALID_DURATION) | yes |
+| T6 | Past start time (07:30-08:30, reference time 08:00) | Unavailable (PAST_START) | Unavailable (PAST_START) | yes |
+| T7 | Adjacent non-overlapping interval (09:00-10:00 next to 10:00-11:00) | Available | Available | yes |
+| T8 | Booking data unchanged after checks (deep snapshot before/after) | Unchanged | Unchanged | yes |

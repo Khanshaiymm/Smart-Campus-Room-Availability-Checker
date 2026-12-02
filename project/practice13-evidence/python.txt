@@ -1,0 +1,45 @@
+test_ac1_rejects_start_not_before_end_and_past_requests (test_booking.TestAcceptanceCriteriaRegression.test_ac1_rejects_start_not_before_end_and_past_requests) ... ok
+test_ac2_caps_duration_at_120_minutes (test_booking.TestAcceptanceCriteriaRegression.test_ac2_caps_duration_at_120_minutes) ... ok
+test_ac3_rejects_blocked_room_regardless_of_existing (test_booking.TestAcceptanceCriteriaRegression.test_ac3_rejects_blocked_room_regardless_of_existing) ... ok
+test_ac4_rejects_overlaps_but_allows_endpoint_touching (test_booking.TestAcceptanceCriteriaRegression.test_ac4_rejects_overlaps_but_allows_endpoint_touching) ... ok
+test_ac5_does_not_mutate_existing_fixture (test_booking.TestAcceptanceCriteriaRegression.test_ac5_does_not_mutate_existing_fixture) ... ok
+test_ac6_ui_feedback_is_responsive_and_announced (test_booking.TestAcceptanceCriteriaRegression.test_ac6_ui_feedback_is_responsive_and_announced) ... ok
+test_end_above_1440_rejected (test_booking.TestCanBookAC1BoundsAndOrdering.test_end_above_1440_rejected) ... ok
+test_end_at_1440_allowed (test_booking.TestCanBookAC1BoundsAndOrdering.test_end_at_1440_allowed) ... ok
+test_start_at_zero_allowed (test_booking.TestCanBookAC1BoundsAndOrdering.test_start_at_zero_allowed) ... ok
+test_start_below_zero_rejected (test_booking.TestCanBookAC1BoundsAndOrdering.test_start_below_zero_rejected) ... ok
+test_start_equals_end_rejected (test_booking.TestCanBookAC1BoundsAndOrdering.test_start_equals_end_rejected) ... ok
+test_start_equals_now_rejected (test_booking.TestCanBookAC1BoundsAndOrdering.test_start_equals_now_rejected) ... ok
+test_start_greater_than_end_rejected (test_booking.TestCanBookAC1BoundsAndOrdering.test_start_greater_than_end_rejected) ... ok
+test_start_less_than_now_rejected (test_booking.TestCanBookAC1BoundsAndOrdering.test_start_less_than_now_rejected) ... ok
+test_start_strictly_after_now_allowed (test_booking.TestCanBookAC1BoundsAndOrdering.test_start_strictly_after_now_allowed) ... ok
+test_duration_121_rejected (test_booking.TestCanBookAC2Duration.test_duration_121_rejected) ... ok
+test_duration_exactly_120_allowed (test_booking.TestCanBookAC2Duration.test_duration_exactly_120_allowed) ... ok
+test_short_duration_allowed (test_booking.TestCanBookAC2Duration.test_short_duration_allowed) ... ok
+test_blocked_room_rejected (test_booking.TestCanBookAC3Blocked.test_blocked_room_rejected) ... ok
+test_blocked_room_rejected_even_if_no_conflicts (test_booking.TestCanBookAC3Blocked.test_blocked_room_rejected_even_if_no_conflicts) ... ok
+test_unblocked_room_allowed (test_booking.TestCanBookAC3Blocked.test_unblocked_room_allowed) ... ok
+test_fully_containing_existing_rejected (test_booking.TestCanBookAC4OverlapAndTouching.test_fully_containing_existing_rejected) ... ok
+test_fully_inside_existing_rejected (test_booking.TestCanBookAC4OverlapAndTouching.test_fully_inside_existing_rejected) ... ok
+test_no_overlap_with_distant_booking_allowed (test_booking.TestCanBookAC4OverlapAndTouching.test_no_overlap_with_distant_booking_allowed) ... ok
+test_overlap_rejected (test_booking.TestCanBookAC4OverlapAndTouching.test_overlap_rejected) ... ok
+test_overlap_with_second_existing_rejected (test_booking.TestCanBookAC4OverlapAndTouching.test_overlap_with_second_existing_rejected) ... ok
+test_touching_endpoints_allowed (test_booking.TestCanBookAC4OverlapAndTouching.test_touching_endpoints_allowed) ... ok
+test_touching_when_new_ends_where_existing_starts_allowed (test_booking.TestCanBookAC4OverlapAndTouching.test_touching_when_new_ends_where_existing_starts_allowed) ... ok
+test_existing_list_not_mutated_on_rejection (test_booking.TestCanBookAC5NoMutation.test_existing_list_not_mutated_on_rejection) ... ok
+test_existing_list_not_mutated_on_success (test_booking.TestCanBookAC5NoMutation.test_existing_list_not_mutated_on_success) ... ok
+test_existing_tuples_not_mutated (test_booking.TestCanBookAC5NoMutation.test_existing_tuples_not_mutated) ... ok
+test_returns_false_when_any_criterion_fails (test_booking.TestCanBookAC5NoMutation.test_returns_false_when_any_criterion_fails) ... ok
+test_returns_true_only_when_valid (test_booking.TestCanBookAC5NoMutation.test_returns_true_only_when_valid) ... ok
+test_full_day_window_rejected_by_duration (test_booking.TestCanBookBoundaryLimits.test_full_day_window_rejected_by_duration) ... ok
+test_window_ending_at_1440_within_duration_allowed (test_booking.TestCanBookBoundaryLimits.test_window_ending_at_1440_within_duration_allowed) ... ok
+test_window_starting_at_0_duration_121_rejected (test_booking.TestCanBookBoundaryLimits.test_window_starting_at_0_duration_121_rejected) ... ok
+test_window_starting_at_0_within_duration_allowed (test_booking.TestCanBookBoundaryLimits.test_window_starting_at_0_within_duration_allowed) ... ok
+test_empty_existing_allowed (test_booking.TestCanBookEmptyExisting.test_empty_existing_allowed) ... ok
+test_empty_existing_but_blocked_rejected (test_booking.TestCanBookEmptyExisting.test_empty_existing_but_blocked_rejected) ... ok
+test_parity_fixture (test_booking.TestCanBookParityFixture.test_parity_fixture) ... ok
+
+----------------------------------------------------------------------
+Ran 40 tests in 0.003s
+
+OK

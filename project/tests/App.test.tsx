@@ -45,6 +45,29 @@ describe("App integration", () => {
     expect(within(resultCard()).getByText(/Booking duration is 121 minutes/)).toBeInTheDocument();
   });
 
+  it("explains how to fix a 121-minute request and keeps the existing booking", () => {
+    render(<App />);
+    const message = "121 minutes exceeds the 120-minute limit. Set the end time to 15:00 or earlier.";
+    const endTime = screen.getByLabelText("End time");
+    const existingBooking = screen.getByRole("button", { name: "Remove booking 10:00 to 11:00" });
+
+    fireEvent.change(screen.getByLabelText("Start time"), { target: { value: "13:00" } });
+    fireEvent.change(endTime, { target: { value: "15:01" } });
+
+    expect(endTime).toBeInvalid();
+    expect(endTime).toHaveAccessibleDescription(message);
+    expect(screen.getByText(message)).toBeVisible();
+    expect(within(resultCard()).getByText("Room is unavailable")).toBeInTheDocument();
+    expect(screen.getAllByRole("button", { name: /Remove booking/ })).toEqual([existingBooking]);
+
+    fireEvent.change(endTime, { target: { value: "15:00" } });
+
+    expect(endTime).toBeValid();
+    expect(screen.queryByText(message)).not.toBeInTheDocument();
+    expect(within(resultCard()).getByText("Room is available")).toBeInTheDocument();
+    expect(screen.getAllByRole("button", { name: /Remove booking/ })).toEqual([existingBooking]);
+  });
+
   it("reports a blocked room as unavailable when selected (AC3, F3)", () => {
     render(<App />);
 

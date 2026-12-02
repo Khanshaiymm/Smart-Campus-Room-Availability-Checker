@@ -2,6 +2,8 @@ import { useState } from "react";
 import { parseAttendees } from "../domain/rooms";
 import { BASELINE_NOW, formatTime } from "../domain/time";
 
+const MAX_BOOKING_MINUTES = 120;
+
 interface AvailabilityFormProps {
   attendees: number;
   start: number;
@@ -22,6 +24,7 @@ export function AvailabilityForm({
   const [attendeesText, setAttendeesText] = useState<string>(String(attendees));
   const attendeesValid = parseAttendees(attendeesText) !== null;
   const duration = end - start;
+  const exceedsDurationLimit = duration > MAX_BOOKING_MINUTES;
 
   const handleAttendeesChange = (value: string) => {
     setAttendeesText(value);
@@ -68,10 +71,16 @@ export function AvailabilityForm({
           <input
             id="end"
             type="time"
+            aria-describedby="end-time-feedback"
+            aria-invalid={exceedsDurationLimit || undefined}
             value={formatTime(end)}
             onChange={(e) => onEndChange(e.target.value)}
           />
-          <span className="hint">Duration {duration} min (maximum 120).</span>
+          <span id="end-time-feedback" className={exceedsDurationLimit ? "field-error" : "hint"}>
+            {exceedsDurationLimit
+              ? `${duration} minutes exceeds the ${MAX_BOOKING_MINUTES}-minute limit. Set the end time to ${formatTime(start + MAX_BOOKING_MINUTES)} or earlier.`
+              : `Duration ${duration} min (maximum ${MAX_BOOKING_MINUTES}).`}
+          </span>
         </div>
       </div>
     </section>
