@@ -100,6 +100,10 @@ The PDF labels the work Practice #13 and gives **AI-Driven Software Engineering 
 | --- | --- | --- | --- | --- |
 | [#3](https://github.com/Khanshaiymm/Smart-Campus-Room-Availability-Checker/pull/3) | `Dikossia` | `Khanshaiymm` | None recorded. The only comment is the simulated AI review | No |
 | [#5](https://github.com/Khanshaiymm/Smart-Campus-Room-Availability-Checker/pull/5) | `Aruzhanrash` | `Aruzhanrash` (self-merge) | None. Review was requested from `Khanshaiymm` but not submitted | No |
-| This report update | Teammate (not `Khanshaiymm`) | Merged only after approval | Human review by `Khanshaiymm` | To be recorded |
+| [#6](https://github.com/Khanshaiymm/Smart-Campus-Room-Availability-Checker/pull/6) (report update) | `Khanshaiymm` | `Khanshaiymm` (self-merge) | None | No |
+| Next PR (CI, root README, this table) | Teammate (not `Khanshaiymm`) | Author, only after approval | Human review by `Khanshaiymm` | To be recorded |
+| Next PR (0-minute UI regression test) | Teammate (not `Khanshaiymm`) | Author, only after approval | Human review by `Khanshaiymm` | To be recorded |
 
-GitHub does not let an author approve their own PR, so a teammate opens this PR and `Khanshaiymm` reviews it. The reviewer records at least two substantive comments in **Files changed**, the author responds or updates the branch, and the reviewer submits **Approve** or **Request changes** with a justification. Screenshots of the comments and the decision go in `practice13-evidence/`. Do not invent this record. If the review is not completed, leave the PR open and keep the decision as **NO MERGE**.
+From now on, `.github/workflows/tests.yml` runs Jest, the Python suite and the build on every pull request to `main`, so each PR shows its checks. Branch protection on `main` (one required approval and the **Tests** check) is recommended; the repository owner enables it under **Settings → Branches**.
+
+GitHub does not let an author approve their own PR, so a teammate opens each remaining PR and `Khanshaiymm` reviews it. The reviewer records at least two substantive comments in **Files changed**, the author responds or updates the branch, and the reviewer submits **Approve** or **Request changes** with a justification. Screenshots of the comments and the decision go in `practice13-evidence/`. Do not invent this record. If the review is not completed, leave the PR open and keep the decision as **NO MERGE**.
