@@ -180,5 +180,5 @@ describe("App integration", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Explain availability" }));
     expect(await screen.findByText(/Room 210 - Team Pod cannot be booked/)).toBeInTheDocument();
-   });
+  });
 });
