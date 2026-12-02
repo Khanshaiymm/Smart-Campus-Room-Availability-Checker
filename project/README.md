@@ -70,6 +70,10 @@ python3 -m unittest test_booking -v
 npm run build
 ```
 
+## Practice reports
+
+- [Practice 13: team workflow, issues, PRs and review](PRACTICE_13_REPORT.md), with evidence in `practice13-evidence/`
+
 ## Limitations
 
 - Data is fictional and held in memory; reloading the page restores the original bookings.
