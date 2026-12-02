@@ -1,0 +1,9 @@
+node_modules
+.env
+dist/
+__pycache__/
+*.tsbuildinfo
+vite.config.js
+vite.config.d.ts
+
+vite.config.ts.timestamp-*

@@ -1,0 +1,15 @@
+[
+  { "name": "accepts_exact_120min", "start": 600, "end": 720, "now": 480, "blocked": false, "existing": [], "expect": true },
+  { "name": "rejects_121min_duration", "start": 600, "end": 721, "now": 480, "blocked": false, "existing": [], "expect": false },
+  { "name": "rejects_start_equals_end", "start": 600, "end": 600, "now": 480, "blocked": false, "existing": [], "expect": false },
+  { "name": "rejects_start_before_0", "start": -1, "end": 600, "now": 480, "blocked": false, "existing": [], "expect": false },
+  { "name": "rejects_end_after_1440", "start": 600, "end": 1441, "now": 480, "blocked": false, "existing": [], "expect": false },
+  { "name": "accepts_end_at_1440", "start": 1320, "end": 1440, "now": 1300, "blocked": false, "existing": [], "expect": true },
+  { "name": "rejects_start_equals_now", "start": 480, "end": 540, "now": 480, "blocked": false, "existing": [], "expect": false },
+  { "name": "accepts_start_after_now", "start": 481, "end": 541, "now": 480, "blocked": false, "existing": [], "expect": true },
+  { "name": "rejects_blocked_room", "start": 600, "end": 660, "now": 480, "blocked": true, "existing": [], "expect": false },
+  { "name": "rejects_overlap", "start": 659, "end": 700, "now": 480, "blocked": false, "existing": [[600, 660]], "expect": false },
+  { "name": "accepts_touching_start", "start": 540, "end": 600, "now": 480, "blocked": false, "existing": [[600, 660]], "expect": true },
+  { "name": "accepts_touching_end", "start": 660, "end": 720, "now": 480, "blocked": false, "existing": [[600, 660]], "expect": true },
+  { "name": "accepts_empty_existing", "start": 600, "end": 660, "now": 480, "blocked": false, "existing": [], "expect": true }
+]
