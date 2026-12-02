@@ -1,0 +1,13 @@
+
+> smart-campus-room-checker@1.0.0 build
+> tsc -b && vite build
+
+vite v5.4.21 building for production...
+transforming...
+✓ 42 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.65 kB │ gzip:  0.37 kB
+dist/assets/index-riwnK5zW.css   10.33 kB │ gzip:  2.51 kB
+dist/assets/index-Ca7PQEiP.js   157.65 kB │ gzip: 50.80 kB
+✓ built in 721ms

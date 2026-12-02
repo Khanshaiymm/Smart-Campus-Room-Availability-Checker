@@ -1,0 +1,41 @@
+
+> smart-campus-room-checker@1.0.0 test
+> jest --runInBand tests/App.test.tsx -t explains how to fix
+
+FAIL tests/App.test.tsx
+  App integration
+    × explains how to fix a 121-minute request and keeps the existing booking (118 ms)
+    ○ skipped shows the fixed reference time and the default five rooms
+    ○ skipped rejects a request starting before the fixed reference time (AC1)
+    ○ skipped accepts exactly 120 minutes and rejects 121 minutes (AC2)
+    ○ skipped reports a blocked room as unavailable when selected (AC3, F3)
+    ○ skipped updates the visible room list immediately when attendees increase (F1)
+    ○ skipped keeps the list unchanged and shows an error for an invalid attendee count (F1)
+    ○ skipped clears the selected room and its result when attendees exclude it (F1, F5)
+    ○ skipped shows the empty state (F4) and restores the list when filters are cleared
+    ○ skipped refreshes the result and uses the selected room's own bookings when switching rooms (F5)
+    ○ skipped leaves a room's bookings unchanged after an availability check (AC5)
+    ○ skipped clears a stale AI explanation when the room or time window changes
+
+  ● App integration › explains how to fix a 121-minute request and keeps the existing booking
+
+    expect(element).toBeInvalid()
+
+    Received element is not currently invalid:
+      <input id="end" type="time" value="15:01" />
+
+      55 |     fireEvent.change(endTime, { target: { value: "15:01" } });
+      56 |
+    > 57 |     expect(endTime).toBeInvalid();
+         |                     ^
+      58 |     expect(endTime).toHaveAccessibleDescription(message);
+      59 |     expect(within(resultCard()).getByText("Room is unavailable")).toBeInTheDocument();
+      60 |     expect(screen.getAllByRole("button", { name: /Remove booking/ })).toEqual([existingBooking]);
+
+      at Object.<anonymous> (tests/App.test.tsx:57:21)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 11 skipped, 12 total
+Snapshots:   0 total
+Time:        1.686 s, estimated 3 s
+Ran all test suites matching /tests\\App.test.tsx/i with tests matching "explains how to fix".
