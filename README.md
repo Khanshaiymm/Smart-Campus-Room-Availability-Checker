@@ -2,6 +2,8 @@
 
 A React and TypeScript app that checks whether a fictional campus study room can be booked for a time window. It uses in-memory mock data and a fixed reference time of 08:00.
 
+**Live demo:** https://khanshaiymm.github.io/Smart-Campus-Room-Availability-Checker/ (published from `main` by [`.github/workflows/pages.yml`](.github/workflows/pages.yml))
+
 All source code lives in [`project/`](project/). See [`project/README.md`](project/README.md) for features, structure and limitations.
 
 ## Quick start
