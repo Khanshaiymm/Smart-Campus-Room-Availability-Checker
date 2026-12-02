@@ -68,6 +68,18 @@ describe("App integration", () => {
     expect(screen.getAllByRole("button", { name: /Remove booking/ })).toEqual([existingBooking]);
   });
 
+  it("rejects a 0-minute request in the form and keeps the existing booking (AC2, AC5)", () => {
+    render(<App />);
+    const existingBooking = screen.getByRole("button", { name: "Remove booking 10:00 to 11:00" });
+
+    fireEvent.change(screen.getByLabelText("Start time"), { target: { value: "13:00" } });
+    fireEvent.change(screen.getByLabelText("End time"), { target: { value: "13:00" } });
+
+    expect(within(resultCard()).getByText("Room is unavailable")).toBeInTheDocument();
+    expect(within(resultCard()).getByText("Start time must be earlier than end time.")).toBeInTheDocument();
+    expect(screen.getAllByRole("button", { name: /Remove booking/ })).toEqual([existingBooking]);
+  });
+
   it("reports a blocked room as unavailable when selected (AC3, F3)", () => {
     render(<App />);
 
