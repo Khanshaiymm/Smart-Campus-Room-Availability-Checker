@@ -1,5 +1,7 @@
 import { formatTime } from "./time";
 
+export const MAX_BOOKING_DURATION = 120;
+
 export type Booking = [number, number];
 
 export type ReasonCode =
@@ -83,10 +85,10 @@ function evaluate(
   }
 
   const duration = end - start;
-  if (duration > 120) {
+  if (duration > MAX_BOOKING_DURATION) {
     reasons.push({
       code: "INVALID_DURATION",
-      message: `Booking duration is ${duration} minutes; maximum allowed is 120 minutes.`,
+      message: `Booking duration is ${duration} minutes; maximum allowed is ${MAX_BOOKING_DURATION} minutes.`,
     });
   }
 
