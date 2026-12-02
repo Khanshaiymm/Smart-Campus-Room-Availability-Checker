@@ -21,7 +21,7 @@
 | --- | --- |
 | ![Original duration hint at 121 minutes](practice13-evidence/before.png) | ![New duration error recommends 15:00 or earlier](practice13-evidence/after.png) |
 
-Screenshots are from the same local Chromium scenario. They are cropped to the booking request. The live [GitHub issue list](https://github.com/Khanshaiymm/Smart-Campus-Room-Availability-Checker/issues) and [PR conversation](https://github.com/Khanshaiymm/Smart-Campus-Room-Availability-Checker/pull/3) show the hosted records. GitHub screenshots were unavailable after the browser integration stopped. The source export is the published feature branch. The demo was exercised locally with `npm run dev` and was not published.
+The form screenshots are from the same local Chromium scenario and are cropped to the booking request. The [issue list screenshot](practice13-evidence/github-issues.jpg) shows both open issues and their labels. The [PR discussion screenshot](practice13-evidence/github-pr-discussion.jpg) shows the simulated review and the open PR. The source export is the published feature branch. The demo was exercised locally with `npm run dev` and was not published.
 
 ## 3. Test evidence
 
@@ -79,4 +79,4 @@ The following AI review used the committed implementation diff in read-only mode
 
 The issue criteria made the difference between rejecting a booking and helping someone fix it explicit. The regression reproduced that gap on the baseline and verified the correction without altering the rules or the listed booking. Keeping the PR open preserves a clear point for independent review.
 
-The PDF labels the work Practice #13 and gives **AI-Driven Software Engineering Practice #14, [full name], [student ID]** as the email subject. Add the class day and time and disclose the solo submission in the email. Independent review, a hosted demo, GitHub screenshots and email submission remain separate from the completed implementation and test evidence.
+The PDF labels the work Practice #13 and gives **AI-Driven Software Engineering Practice #14, [full name], [student ID]** as the email subject. Add the class day and time and disclose the solo submission in the email. Independent review, a hosted demo and email submission are pending.
